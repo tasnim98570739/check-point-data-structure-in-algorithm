@@ -1,0 +1,105 @@
+PROBLEM1:
+ALGORITHM SumDistinctElements
+// This algorithm finds the sum of all distinct elements from two sets
+// Input: Two arrays set1 and set2 containing elements
+// Output: Sum of distinct elements
+
+Begin
+    // Initialize sum to 0
+    sum ← 0
+    
+    // Check each element in set1 against set2
+    For i ← 0 to length(set1)-1 do
+        isDistinct ← true
+        
+        // Compare with all elements in set2
+        For j ← 0 to length(set2)-1 do
+            If set1[i] = set2[j] then
+                isDistinct ← false
+                Exit inner loop
+            EndIf
+        EndFor
+        
+        // If element is not in set2, add to sum
+        If isDistinct = true then
+            sum ← sum + set1[i]
+        EndIf
+    EndFor
+    
+    // Check each element in set2 against set1
+    For i ← 0 to length(set2)-1 do
+        isDistinct ← true
+        
+        // Compare with all elements in set1
+        For j ← 0 to length(set1)-1 do
+            If set2[i] = set1[j] then
+                isDistinct ← false
+                Exit inner loop
+            EndIf
+        EndFor
+        
+        // If element is not in set1, add to sum
+        If isDistinct = true then
+            sum ← sum + set2[i]
+        EndIf
+    EndFor
+    
+    Return sum
+End
+PROBLEM 2:
+algorithm: Dot product
+// Procedure to calculate dot product
+Procedure dot_product(v1, v2, n, ps)
+// This procedure calculates the dot product of two vectors
+// Input: Two vectors v1 and v2 of size n, passed by reference
+// Output: Dot product stored in ps (passed by reference)
+
+Begin
+    ps ← 0
+    For i ← 0 to n-1 do
+        ps ← ps + (v1[i] * v2[i])
+    EndFor
+End
+
+// Main algorithm to check orthogonal vectors
+Algorithm CheckOrthogonalVectors
+// This algorithm checks if n pairs of vectors are orthogonal
+
+Begin
+    // Read number of vector pairs
+    Write "Enter number of vector pairs: "
+    Read n_pairs
+    
+    // Read dimension of vectors
+    Write "Enter dimension of vectors: "
+    Read dimension
+    
+    // Process each pair of vectors
+    For pair ← 1 to n_pairs do
+        // Declare arrays for vectors
+        Declare vector1[dimension], vector2[dimension]
+        Declare product_result
+        
+        // Read first vector
+        Write "Enter elements of vector 1 (pair ", pair, "): "
+        For i ← 0 to dimension-1 do
+            Read vector1[i]
+        EndFor
+        
+        // Read second vector
+        Write "Enter elements of vector 2 (pair ", pair, "): "
+        For i ← 0 to dimension-1 do
+            Read vector2[i]
+        EndFor
+        
+        // Calculate dot product using procedure
+        Call dot_product(vector1, vector2, dimension, product_result)
+        
+        // Check if vectors are orthogonal
+        If product_result = 0 then
+            Write "Vectors are ORTHOGONAL"
+        Else
+            Write "Vectors are NOT orthogonal. Dot product = ", product_result
+        EndIf
+    EndFor
+End
